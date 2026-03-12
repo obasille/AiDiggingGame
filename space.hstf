@@ -266,96 +266,6 @@
             "attributes": []
         },
         {
-            "id": "98094a2d-31ff-4d49-87a6-f58adb91a2ea",
-            "name": "FloorCenter",
-            "components": [
-                {
-                    "data": {
-                        "class": "horizon::platform_api::TransformPlatformComponent",
-                        "version": 2,
-                        "data": {
-                            "localPosition": {
-                                "x": 0.0,
-                                "y": 0.0,
-                                "z": 0.0
-                            },
-                            "localRotation": {
-                                "x": 0.0,
-                                "y": -0.0,
-                                "z": 0.0
-                            },
-                            "localScale": {
-                                "x": 1.0,
-                                "y": 1.0,
-                                "z": 1.0
-                            }
-                        }
-                    },
-                    "dataType": "horizon::DataDefinitionAsset"
-                },
-                {
-                    "data": {
-                        "class": "horizon::platform_api::MeshPlatformComponent",
-                        "version": 11,
-                        "data": {
-                            "mesh": {
-                                "packageOrRemoteId": "24149709574657735",
-                                "ingestionId": "12033866591004144910",
-                                "targetId": "2353307163"
-                            }
-                        }
-                    },
-                    "dataType": "horizon::DataDefinitionAsset"
-                },
-                {
-                    "data": {
-                        "class": "horizon::platform_api::PhysicsBodyPlatformComponent",
-                        "version": 8,
-                        "data": {
-                            "type": "StaticCollision"
-                        }
-                    },
-                    "dataType": "horizon::DataDefinitionAsset"
-                },
-                {
-                    "data": {
-                        "class": "horizon::platform_api::ColliderMeshPlatformComponent",
-                        "version": 2,
-                        "data": {
-                            "meshAsset": {
-                                "packageOrRemoteId": "24149709574657735",
-                                "ingestionId": "12033866591004144910",
-                                "targetId": "2623462964"
-                            }
-                        }
-                    },
-                    "dataType": "horizon::DataDefinitionAsset"
-                },
-                {
-                    "data": {
-                        "class": "horizon::platform_api::MaterialPlatformComponent",
-                        "version": 1,
-                        "data": {
-                            "materials": [
-                                {
-                                    "packageOrRemoteId": "24149709574657735",
-                                    "ingestionId": "12033866591004144910",
-                                    "targetId": "2335495863"
-                                },
-                                {
-                                    "packageOrRemoteId": "24149709574657735",
-                                    "ingestionId": "12033866591004144910",
-                                    "targetId": "131826430"
-                                }
-                            ]
-                        }
-                    },
-                    "dataType": "horizon::DataDefinitionAsset"
-                }
-            ],
-            "attributes": []
-        },
-        {
             "id": "1b8524c8-30d5-4cfa-ae6e-450b011bcf6e",
             "name": "SurfaceObjects",
             "components": [],
@@ -522,11 +432,6 @@
         {
             "relationshipType": "RelationChildOf",
             "source": "058607b2-87eb-4b71-b608-077d8a2565ba",
-            "destination": "10923708-8812-42b1-8c27-97e488d71e7c"
-        },
-        {
-            "relationshipType": "RelationChildOf",
-            "source": "98094a2d-31ff-4d49-87a6-f58adb91a2ea",
             "destination": "10923708-8812-42b1-8c27-97e488d71e7c"
         },
         {
