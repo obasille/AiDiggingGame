@@ -6,7 +6,8 @@
  * Component Ownership: Player (client-owned, executes dig on owner)
  * 
  * This script listens for dig button presses from the UI, enforces cooldown timing,
- * and spawns ground hole templates at the player's position. VFX can be added later.
+ * and spawns ground hole templates at the player's position. Also spawns dirt chunk
+ * visual effects for satisfying feedback.
  */
 
 import {
@@ -29,7 +30,7 @@ import {
   EventService,
 } from 'meta/worlds';
 import type { Maybe, Entity } from 'meta/worlds';
-import { VfxComponent } from 'meta/worlds';
+import { DirtChunk } from '../GameplayObjects/DirtChunk';
 
 // ============================================================================
 // Events - Local events for UI communication
@@ -89,9 +90,21 @@ export class PlayerDigController extends Component {
   @property()
   groundHoleTemplate: Maybe<TemplateAsset> = null;
   
-  /** Optional VFX template for dirt burst effect */
+  /** Template for dirt chunk particles (mesh-based visual effect) */
   @property()
-  dirtBurstVfxTemplate: Maybe<TemplateAsset> = null;
+  dirtChunkTemplate: Maybe<TemplateAsset> = null;
+  
+  /** Number of dirt chunks to spawn per dig (4-6 recommended) */
+  @property({ isNetworked: false })
+  dirtChunkCount: number = 5;
+  
+  /** Base upward velocity for dirt chunks */
+  @property({ isNetworked: false })
+  dirtChunkUpwardSpeed: number = 4;
+  
+  /** Outward spread velocity for dirt chunks */
+  @property({ isNetworked: false })
+  dirtChunkSpreadSpeed: number = 2;
   
   // -------------------------------------------------------------------------
   // Local State
@@ -253,23 +266,62 @@ export class PlayerDigController extends Component {
   }
   
   /**
-   * Spawn dirt burst VFX at the dig location.
-   * VFX is local-only since it's just visual feedback.
+   * Spawn dirt burst effect at the dig location using mesh-based dirt chunks.
+   * Dirt chunks are spawned locally since they're just visual feedback.
    */
   private spawnDigVfx(position: Vec3): void {
-    if (!this.dirtBurstVfxTemplate) {
-      // No VFX template assigned - that's okay, it's optional
+    if (!this.dirtChunkTemplate) {
+      // No dirt chunk template assigned - skip visual effect
       return;
     }
     
-    // VFX spawned locally since it's client-side visual effect
+    // Spawn multiple dirt chunks with random velocities
+    for (let i = 0; i < this.dirtChunkCount; i++) {
+      this.spawnDirtChunk(position);
+    }
+  }
+  
+  /**
+   * Spawn a single dirt chunk with randomized velocity.
+   */
+  private spawnDirtChunk(basePosition: Vec3): void {
+    if (!this.dirtChunkTemplate) {
+      return;
+    }
+    
+    // Calculate random velocity (upward + outward spread)
+    const angle = Math.random() * Math.PI * 2; // Random angle around Y axis
+    const upwardVelocity = this.dirtChunkUpwardSpeed * (0.8 + Math.random() * 0.4); // 80-120% of base
+    const spreadVelocity = this.dirtChunkSpreadSpeed * (0.5 + Math.random() * 1.0); // 50-150% of base
+    
+    const velocity = new Vec3(
+      Math.cos(angle) * spreadVelocity,
+      upwardVelocity,
+      Math.sin(angle) * spreadVelocity
+    );
+    
+    // Slight random offset from center
+    const spawnOffset = new Vec3(
+      (Math.random() - 0.5) * 0.3,
+      0.1, // Slightly above ground
+      (Math.random() - 0.5) * 0.3
+    );
+    const spawnPosition = basePosition.add(spawnOffset);
+    
+    // Spawn the dirt chunk locally (visual effect only)
     WorldService.get().spawnTemplate({
-      templateAsset: this.dirtBurstVfxTemplate,
+      templateAsset: this.dirtChunkTemplate,
       networkMode: NetworkMode.LocalOnly,
-      position: position,
+      position: spawnPosition,
       rotation: Quaternion.identity,
+    }).then((entity: Entity) => {
+      // Initialize the chunk with velocity after spawn
+      const chunkComponent = entity.getComponent(DirtChunk);
+      if (chunkComponent) {
+        chunkComponent.InitializeSpawn(velocity, 0.6); // 0.6 second lifetime
+      }
     }).catch(error => {
-      console.error('PlayerDigController: Error spawning dirt burst VFX', error);
+      console.error('PlayerDigController: Error spawning dirt chunk', error);
     });
   }
 }

@@ -11,9 +11,11 @@ tasks:
           - name: Digging mechanic (tap/click to dig holes)
             status: in_progress
           - name: Visual feedback when digging
-            status: not_started
+            status: done
+            summary: Mesh-based dirt chunks fly up when digging
+            files: [DirtChunk.ts, DirtChunk.hstf, PlayerDigController.ts]
       - name: "Milestone 2: Treasures & Collection"
-        status: not_started
+        status: in_progress
         subtasks:
           - name: Spawn treasures underground
             status: not_started

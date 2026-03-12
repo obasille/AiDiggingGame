@@ -32,6 +32,8 @@ Dig holes in the ground → Find and collect treasures → Return to surface →
 - Cooldown visual feedback (button dims during cooldown)
 - Spawns persistent ground holes at player position when digging
 - Holes are networked (visible to all players)
+- Mesh-based dirt burst visual effect: Spawns 5 sandy-colored dirt chunks that fly upward and outward with randomized velocities
+- Dirt chunks animate with gravity and scale down before auto-destroying after 0.6 seconds
 
 ### User Interface
 - Screen-space HUD attached to player entity
