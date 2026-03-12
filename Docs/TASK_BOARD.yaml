@@ -9,7 +9,7 @@ tasks:
           - name: Player movement and camera
             status: not_started
           - name: Digging mechanic (tap/click to dig holes)
-            status: not_started
+            status: in_progress
           - name: Visual feedback when digging
             status: not_started
       - name: "Milestone 2: Treasures & Collection"

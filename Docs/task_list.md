@@ -1,14 +1,22 @@
-# Task List - Milestone 1: Core Digging
+# Digging Mechanic Task List
 
 ## Tasks
 
-1. [x] **Context Research** - Research how digging works in Shovel Up!
-2. [x] **Player Mesh** - Generate animated humanoid character for player
-3. [x] **Player Setup** - Create player entity with movement and camera
-4. [x] **Verify Player** - Verify movement and camera working
-5. [ ] **FEEDBACK POINT** - Test player movement
-6. [ ] **Digging Mechanic** - Implement dig action with visual feedback
-7. [ ] **Verify Digging** - Verify digging mechanic works
-8. [ ] **FEEDBACK POINT** - Test core digging gameplay
-9. [ ] **Audio** - Add digging sound effects
-10. [ ] **FEEDBACK POINT** - Final Milestone 1 feedback
+1. [DONE] **context** - Research how digging works in Shovel Up! Focus on: how holes appear visually, dig timing/cooldown, particle effects, and how the ground surface changes.
+
+2. [DONE] **mesh_gen** - Generate a hole/crater mesh for the dug ground. Dark circular depression or crater shape.
+
+3. [DONE] **scripting** - Implement the digging mechanic:
+   - Create a HUD button for digging
+   - Spawn hole mesh at player position when dig button pressed
+   - Add dirt particle VFX
+   - Implement cooldown system
+   - Holes persist
+
+4. [DONE] **scripting_verification** - Verify implementation
+
+5. [IN PROGRESS] **Feedback Point** - Test digging with visuals and VFX
+
+6. [ ] **scripting** - Add digging sound effect
+
+7. [ ] **Feedback Point** - Test complete digging with audio

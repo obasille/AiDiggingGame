@@ -62,13 +62,82 @@
                                     "followSmoothness": 0.08
                                 }
                             }
+                        },
+                        {
+                            "dataType": "horizon::DataDefinitionAsset",
+                            "data": {
+                                "class": "PlayerDigController",
+                                "definitionAsset": {
+                                    "packageOrRemoteId": "26534904859426870",
+                                    "ingestionId": "16536139994794357277",
+                                    "targetId": "4237980480"
+                                },
+                                "data": {
+                                    "digCooldown": 0.4,
+                                    "holeSpawnYOffset": -0.05,
+                                    "groundHoleTemplate": {
+                                        "packageOrRemoteId": "26534904859426870",
+                                        "ingestionId": "180696351622771710",
+                                        "targetId": "2719744159"
+                                    }
+                                }
+                            }
                         }
                     ],
                     "attributes": []
                 }
             ],
             "attributes": []
+        },
+        {
+            "id": "5dd9d35c-e91d-45fb-a757-8df77bf89064",
+            "name": "DigButtonHUD",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::CustomUiPlatformComponent",
+                        "version": 14,
+                        "data": {
+                            "customUiType": "ScreenSpace",
+                            "xaml": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "9165638668128909491",
+                                "targetId": "2149638574"
+                            },
+                            "isInteractable": true
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "DigButtonHUDController",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "3264774036277878554",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
         }
     ],
-    "relationships": []
+    "relationships": [
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "5dd9d35c-e91d-45fb-a757-8df77bf89064",
+            "destination": "399c064f-ef49-4350-927a-05e2612192e8/ec859a24-a822-40de-a86c-817ae089c7b4"
+        }
+    ]
 }

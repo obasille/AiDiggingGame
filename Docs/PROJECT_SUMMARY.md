@@ -24,5 +24,19 @@ Dig holes in the ground → Find and collect treasures → Return to surface →
 - Expanded flat ground area (5x scale) for digging gameplay
 - Spawn point positioned for player entry
 
+### Digging System
+- Large "DIG" button HUD in lower-right corner of screen
+- Mobile-friendly touch target (120x120 units)
+- Beach/outdoor themed visual style (sandy tan, bright blue accents)
+- Cooldown system: 0.4 seconds between digs to prevent spam
+- Cooldown visual feedback (button dims during cooldown)
+- Spawns persistent ground holes at player position when digging
+- Holes are networked (visible to all players)
+
+### User Interface
+- Screen-space HUD attached to player entity
+- Dig button with cheerful beach theme colors
+- Visual cooldown indicator overlay
+
 ## Reference Game
 Shovel Up! (casual digging/collecting game)
