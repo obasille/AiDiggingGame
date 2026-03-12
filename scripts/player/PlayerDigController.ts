@@ -26,6 +26,7 @@ import {
   PlayerService,
   LocalEvent,
   TemplateAsset,
+  EventService,
 } from 'meta/worlds';
 import type { Maybe, Entity } from 'meta/worlds';
 import { VfxComponent } from 'meta/worlds';
@@ -210,7 +211,7 @@ export class PlayerDigController extends Component {
     this.lastCooldownState = true;
     
     // Broadcast cooldown started
-    this.sendLocalEvent(PlayerDigCooldownChanged, {
+    EventService.sendLocally(PlayerDigCooldownChanged, {
       isOnCooldown: true,
       cooldownProgress: 0
     });
@@ -246,6 +247,8 @@ export class PlayerDigController extends Component {
       networkMode: NetworkMode.Networked,
       position: position,
       rotation: Quaternion.identity,
+    }).catch(error => {
+      console.error('PlayerDigController: Error spawning ground hole template', error);
     });
   }
   
@@ -265,6 +268,8 @@ export class PlayerDigController extends Component {
       networkMode: NetworkMode.LocalOnly,
       position: position,
       rotation: Quaternion.identity,
+    }).catch(error => {
+      console.error('PlayerDigController: Error spawning dirt burst VFX', error);
     });
   }
 }

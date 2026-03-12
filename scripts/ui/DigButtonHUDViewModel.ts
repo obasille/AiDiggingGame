@@ -19,6 +19,7 @@ import {
   UiViewModel,
   UiEvent,
   CustomUiComponent,
+  EventService,
 } from 'meta/worlds';
 import type { Maybe, Entity } from 'meta/worlds';
 
@@ -86,7 +87,7 @@ export class DigButtonHUDController extends Component {
   onStart(): void {
     // Get player entity by traversing up the hierarchy
     // DigButtonHUD is a child of the Player entity
-    this.playerEntity = this.entity.parent?.parent ?? null;
+    this.playerEntity = this.entity.parent ?? null;
     
     if (!this.playerEntity) {
       console.error('DigButtonHUDController: Could not find player entity in hierarchy!');
@@ -115,7 +116,7 @@ export class DigButtonHUDController extends Component {
     }
 
     // Send LocalEvent to PlayerDigController on the player entity
-    this.sendLocalEvent(PlayerDigButtonPressed, {}, this.playerEntity);
+    EventService.sendLocally(PlayerDigButtonPressed, {});
   }
 
   /**
