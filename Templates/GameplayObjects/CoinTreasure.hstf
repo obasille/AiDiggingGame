@@ -1,0 +1,150 @@
+{
+    "version": 5,
+    "entities": [
+        {
+            "id": "37d0af13-5396-4a52-8c53-94592cdd9f48",
+            "name": "CoinTreasure",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {
+                            "localPosition": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "localRotation": {
+                                "x": -0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                            },
+                            "localScale": {
+                                "x": 0.5,
+                                "y": 0.5,
+                                "z": 0.5
+                            }
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::PhysicsBodyPlatformComponent",
+                        "version": 8,
+                        "data": {
+                            "type": "Trigger",
+                            "useGravity": false
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "Treasure",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "12826296869163158120",
+                            "targetId": "4237980480"
+                        },
+                        "data": {
+                            "buriedDepth": -0.3,
+                            "revealedHeight": 0.5,
+                            "bobSpeed": 2.5,
+                            "bobAmplitude": 0.12,
+                            "rotationSpeed": 60.0,
+                            "revealParticleTemplate": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "3404406869033866119",
+                                "targetId": "2719744159"
+                            },
+                            "revealParticleCount": 10.0,
+                            "collectionRadius": 1.5,
+                            "collectionDuration": 0.35
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": [
+                {
+                    "class": "horizon::NetworkableTemplateEntityAttribute",
+                    "data": {
+                        "isNetworkable": true
+                    }
+                }
+            ]
+        },
+        {
+            "id": "79f8ee7d-d394-4099-a9ea-c78243207e3d",
+            "name": "Visuals",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::MeshPlatformComponent",
+                        "version": 11,
+                        "data": {
+                            "mesh": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "16120725508775871301",
+                                "targetId": "3500183637"
+                            },
+                            "shadowParams": {
+                                "class": "horizon::platform_api::ShadowParams",
+                                "data": {
+                                    "castsShadows": true
+                                }
+                            }
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
+        },
+        {
+            "id": "32d868c2-37db-44c2-a2e4-590febab52d6",
+            "name": "Collider",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::ColliderBoxPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
+        }
+    ],
+    "relationships": [
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "79f8ee7d-d394-4099-a9ea-c78243207e3d",
+            "destination": "37d0af13-5396-4a52-8c53-94592cdd9f48"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "32d868c2-37db-44c2-a2e4-590febab52d6",
+            "destination": "37d0af13-5396-4a52-8c53-94592cdd9f48"
+        }
+    ]
+}

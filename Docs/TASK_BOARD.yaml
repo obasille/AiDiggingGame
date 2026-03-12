@@ -18,9 +18,13 @@ tasks:
         status: in_progress
         subtasks:
           - name: Spawn treasures underground
-            status: not_started
+            status: done
+            summary: 20-30 treasures spawn buried, weighted rarity
+            files: [TreasureSpawner.ts, Treasure.ts, CoinTreasure.hstf, GemTreasure.hstf, GoldenChaliceTreasure.hstf]
           - name: Auto-collect when dug up
-            status: not_started
+            status: done
+            summary: Dig reveals treasures with bounce animation, auto-collect on proximity
+            files: [Treasure.ts, PlayerDigController.ts, TreasureEvents.ts, TreasureRevealParticle.ts, TreasureCollectionManager.ts]
           - name: Bag/inventory with limited capacity
             status: not_started
           - name: HUD showing bag contents

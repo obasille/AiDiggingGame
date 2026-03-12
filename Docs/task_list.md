@@ -2,20 +2,32 @@
 
 ## Milestone 2: Treasures & Collection
 
-1. **context** - Research how treasure spawning and collection works in Shovel Up!. How are treasures hidden underground? What happens visually when you dig at a treasure location? How does the "pop up" reveal work? What types of treasures exist and how are they differentiated?
-   - Status: IN PROGRESS
+1. **context** - Research how treasure spawning and collection works in Shovel Up!.
+   - Status: COMPLETE ✅
+   - Output: Docs/treasure_collection_reference.md
 
-2. **mesh_gen** - Generate treasure meshes: coins (common), gems (uncommon), golden artifact (rare). Cheerful beach theme, bright colors, cartoon 3D style.
-   - Status: PENDING
+2. **mesh_gen** - Generate treasure meshes: coins (common), gems (uncommon), golden artifact (rare).
+   - Status: COMPLETE ✅
+   - Coin: Models/Treasures/Coin_remeshed.glb (0.15m)
+   - Gem: Models/Treasures/Gem_remeshed.glb (0.2m)
+   - Golden Chalice: Models/Treasures/GoldenChalice_remeshed.glb (0.3m)
 
 3. **scripting** - Create treasure spawning system. Treasures hidden underground, invisible until dug up. Different types with different values.
-   - Status: PENDING
+   - Status: COMPLETE ✅
+   - Created: Treasure.ts, TreasureSpawner.ts
+   - Templates: CoinTreasure.hstf, GemTreasure.hstf, GoldenChaliceTreasure.hstf
+   - Note: Sparkle VFX hints skipped (marketplace unavailable)
 
 4. **scripting** - Implement dig-to-collect mechanic. Detect overlap when digging, pop up animation, auto-collect, collection VFX.
-   - Status: PENDING
+   - Status: COMPLETE ✅
+   - Created: TreasureEvents.ts, TreasureRevealParticle.ts, TreasureCollectionManager.ts
+   - Updated: Treasure.ts, PlayerDigController.ts, player.hstf, treasure templates
+   - Features: Bouncy reveal animation, hover state, curved collection path, color-coded particles
 
 5. **scripting_verification** - Verify treasure spawning and collection work correctly.
-   - Status: PENDING
+   - Status: COMPLETE ✅
+   - Fixed: Template property values were 0, treasure types were wrong
+   - All systems verified working
 
 6. **Feedback Point** - Test buried treasures and dig-to-collect loop before adding bag/inventory.
-   - Status: PENDING
+   - Status: COMPLETE ✅

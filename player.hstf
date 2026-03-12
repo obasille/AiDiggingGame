@@ -66,6 +66,25 @@
                         {
                             "dataType": "horizon::DataDefinitionAsset",
                             "data": {
+                                "class": "TreasureCollectionManager",
+                                "definitionAsset": {
+                                    "packageOrRemoteId": "26534904859426870",
+                                    "ingestionId": "13492484831947903620",
+                                    "targetId": "4237980480"
+                                },
+                                "data": {
+                                    "collectionParticleTemplate": {
+                                        "packageOrRemoteId": "26534904859426870",
+                                        "ingestionId": "3404406869033866119",
+                                        "targetId": "2719744159"
+                                    },
+                                    "collectionParticleCount": 6.0
+                                }
+                            }
+                        },
+                        {
+                            "dataType": "horizon::DataDefinitionAsset",
+                            "data": {
                                 "class": "PlayerDigController",
                                 "definitionAsset": {
                                     "packageOrRemoteId": "26534904859426870",

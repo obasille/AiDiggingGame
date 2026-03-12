@@ -270,6 +270,55 @@
                 }
             ],
             "attributes": []
+        },
+        {
+            "id": "09c4dbfd-f211-4aac-a895-2b425b1842ea",
+            "name": "GameSystems",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "TreasureSpawner",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "694172799501389160",
+                            "targetId": "4237980480"
+                        },
+                        "data": {
+                            "coinTemplate": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "16888137682147826756",
+                                "targetId": "2719744159"
+                            },
+                            "gemTemplate": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "13066451195774907916",
+                                "targetId": "2719744159"
+                            },
+                            "goldenChaliceTemplate": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "8666421317565808617",
+                                "targetId": "2719744159"
+                            },
+                            "minTreasures": 20.0,
+                            "maxTreasures": 30.0,
+                            "areaSize": 20.0,
+                            "minTreasureDistance": 3.0,
+                            "buriedDepth": -0.3,
+                            "minDistanceFromCenter": 5.0
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
         }
     ],
     "relationships": [
@@ -297,6 +346,11 @@
             "relationshipType": "RelationChildOf",
             "source": "058607b2-87eb-4b71-b608-077d8a2565ba",
             "destination": "10923708-8812-42b1-8c27-97e488d71e7c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "09c4dbfd-f211-4aac-a895-2b425b1842ea",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
         }
     ]
 }
