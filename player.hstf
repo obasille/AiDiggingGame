@@ -24,6 +24,18 @@
                                 },
                                 "data": {}
                             }
+                        },
+                        {
+                            "dataType": "horizon::DataDefinitionAsset",
+                            "data": {
+                                "class": "DiggingMiniGameController",
+                                "definitionAsset": {
+                                    "packageOrRemoteId": "26534904859426870",
+                                    "ingestionId": "15206053798759106213",
+                                    "targetId": "4237980480"
+                                },
+                                "data": {}
+                            }
                         }
                     ],
                     "attributes": []

@@ -401,7 +401,14 @@
                     ]
                 }
             ],
-            "attributes": []
+            "attributes": [
+                {
+                    "class": "horizon::NetworkableTemplateEntityAttribute",
+                    "data": {
+                        "isNetworkable": true
+                    }
+                }
+            ]
         },
         {
             "id": "2e845f03-6b41-4795-bc55-0c61d398d865",
@@ -437,6 +444,50 @@
                         "definitionAsset": {
                             "packageOrRemoteId": "26534904859426870",
                             "ingestionId": "3415771228355733352",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
+        },
+        {
+            "id": "3c143b20-5eec-496b-8c1c-67c70a07dffb",
+            "name": "DiggingMiniGameUI",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::CustomUiPlatformComponent",
+                        "version": 14,
+                        "data": {
+                            "customUiType": "ScreenSpace",
+                            "xaml": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "8302112389956713105",
+                                "targetId": "2149638574"
+                            },
+                            "isInteractable": true,
+                            "renderOrderOffset": 1
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "DiggingMiniGameUIComponent",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "14462756941415121520",
                             "targetId": "4237980480"
                         },
                         "data": {}
@@ -491,6 +542,11 @@
         {
             "relationshipType": "RelationChildOf",
             "source": "2e845f03-6b41-4795-bc55-0c61d398d865",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "3c143b20-5eec-496b-8c1c-67c70a07dffb",
             "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
         }
     ]

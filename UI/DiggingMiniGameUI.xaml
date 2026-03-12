@@ -1,0 +1,299 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+      Width="1920" Height="1080">
+    
+    <Grid.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        
+        <!-- Base button style for the mole holes -->
+        <Style x:Key="MoleButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="160"/>
+            <Setter Property="Height" Value="160"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <!-- Outer ring (hole border) -->
+                            <Ellipse x:Name="HoleRing"
+                                     Fill="#FF3D2817"
+                                     Stroke="#FF5D3A1A"
+                                     StrokeThickness="4"/>
+                            <!-- Inner hole -->
+                            <Ellipse x:Name="HoleInner"
+                                     Fill="#FF2A1A0D"
+                                     Margin="15"/>
+                            <!-- Dirt mound icon -->
+                            <Ellipse x:Name="DirtMound"
+                                     Fill="#FF6B4423"
+                                     Width="60"
+                                     Height="40"
+                                     VerticalAlignment="Center"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,10,0,0"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="HoleRing" Property="Fill" Value="#FF2D1A0F"/>
+                                <Setter TargetName="DirtMound" Property="Fill" Value="#FF4A3018"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Active (glowing) button style -->
+        <Style x:Key="MoleButtonActiveStyle" TargetType="Button">
+            <Setter Property="Width" Value="170"/>
+            <Setter Property="Height" Value="170"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <!-- Glow effect outer -->
+                            <Ellipse Fill="#FFFFD700"
+                                     Opacity="0.4"
+                                     Margin="-10"/>
+                            <!-- Glow effect middle -->
+                            <Ellipse Fill="#FFFF8C00"
+                                     Opacity="0.6"
+                                     Margin="-5"/>
+                            <!-- Outer ring (hole border) - glowing -->
+                            <Ellipse x:Name="HoleRing"
+                                     Fill="#FFFF8C00"
+                                     Stroke="#FFFFD700"
+                                     StrokeThickness="6"/>
+                            <!-- Inner hole - lit up -->
+                            <Ellipse x:Name="HoleInner"
+                                     Fill="#FFCC6600"
+                                     Margin="15"/>
+                            <!-- Treasure/target icon -->
+                            <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Ellipse Fill="#FFFFD700"
+                                         Width="50"
+                                         Height="50"/>
+                                <TextBlock Text="!"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="#FF8B4513"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="HoleRing" Property="Fill" Value="#FFCC7000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    
+    <!-- Main panel - centered on screen -->
+    <Grid x:Name="MainPanel"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Visibility="{Binding Path=isVisible, Converter={StaticResource BoolToVisibility}}">
+        
+        <!-- Semi-transparent background panel -->
+        <Border Background="#CC2A1A0D"
+                CornerRadius="30"
+                Padding="30"
+                BorderBrush="#FF5D3A1A"
+                BorderThickness="4">
+            
+            <StackPanel>
+                <!-- Title -->
+                <TextBlock Text="DIG IT UP!"
+                           FontSize="42"
+                           FontWeight="Bold"
+                           Foreground="#FFFFD700"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                
+                <!-- Progress display -->
+                <Border Background="#88000000"
+                        CornerRadius="15"
+                        Padding="20,8"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,20">
+                    <TextBlock x:Name="ProgressText"
+                               Text="{Binding Path=progressText}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#FFFFFFFF"
+                               HorizontalAlignment="Center"/>
+                </Border>
+                
+                <!-- Hit/Miss Feedback Overlay -->
+                <Grid>
+                    <!-- 3x3 Button Grid -->
+                    <Grid x:Name="ButtonGrid"
+                          HorizontalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Row 0 -->
+                        <!-- Button 0 -->
+                        <Grid Grid.Row="0" Grid.Column="0">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button0Pressed}"
+                                    Visibility="{Binding Path=button0Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button0Pressed}"
+                                    Visibility="{Binding Path=button0Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 1 -->
+                        <Grid Grid.Row="0" Grid.Column="1">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button1Pressed}"
+                                    Visibility="{Binding Path=button1Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button1Pressed}"
+                                    Visibility="{Binding Path=button1Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 2 -->
+                        <Grid Grid.Row="0" Grid.Column="2">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button2Pressed}"
+                                    Visibility="{Binding Path=button2Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button2Pressed}"
+                                    Visibility="{Binding Path=button2Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Row 1 -->
+                        <!-- Button 3 -->
+                        <Grid Grid.Row="1" Grid.Column="0">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button3Pressed}"
+                                    Visibility="{Binding Path=button3Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button3Pressed}"
+                                    Visibility="{Binding Path=button3Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 4 -->
+                        <Grid Grid.Row="1" Grid.Column="1">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button4Pressed}"
+                                    Visibility="{Binding Path=button4Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button4Pressed}"
+                                    Visibility="{Binding Path=button4Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 5 -->
+                        <Grid Grid.Row="1" Grid.Column="2">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button5Pressed}"
+                                    Visibility="{Binding Path=button5Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button5Pressed}"
+                                    Visibility="{Binding Path=button5Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Row 2 -->
+                        <!-- Button 6 -->
+                        <Grid Grid.Row="2" Grid.Column="0">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button6Pressed}"
+                                    Visibility="{Binding Path=button6Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button6Pressed}"
+                                    Visibility="{Binding Path=button6Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 7 -->
+                        <Grid Grid.Row="2" Grid.Column="1">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button7Pressed}"
+                                    Visibility="{Binding Path=button7Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button7Pressed}"
+                                    Visibility="{Binding Path=button7Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                        
+                        <!-- Button 8 -->
+                        <Grid Grid.Row="2" Grid.Column="2">
+                            <Button Style="{StaticResource MoleButtonStyle}"
+                                    Command="{Binding Path=events.button8Pressed}"
+                                    Visibility="{Binding Path=button8Active, Converter={StaticResource BoolToVisibility}, ConverterParameter=Inverted, FallbackValue=Visible}"/>
+                            <Button Style="{StaticResource MoleButtonActiveStyle}"
+                                    Command="{Binding Path=events.button8Pressed}"
+                                    Visibility="{Binding Path=button8Active, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                    </Grid>
+                    
+                    <!-- Hit Feedback Overlay -->
+                    <Border x:Name="HitFeedback"
+                            Background="#4400FF00"
+                            CornerRadius="20"
+                            IsHitTestVisible="False">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=feedbackState}" Value="hit">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="HIT!"
+                                   FontSize="64"
+                                   FontWeight="Bold"
+                                   Foreground="#FF00FF00"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <!-- Miss Feedback Overlay -->
+                    <Border x:Name="MissFeedback"
+                            Background="#44FF0000"
+                            CornerRadius="20"
+                            IsHitTestVisible="False">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=feedbackState}" Value="miss">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="MISS!"
+                                   FontSize="64"
+                                   FontWeight="Bold"
+                                   Foreground="#FFFF4444"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+                
+                <!-- Instructions -->
+                <TextBlock Text="Tap the glowing holes!"
+                           FontSize="20"
+                           Foreground="#FFCCAA88"
+                           HorizontalAlignment="Center"
+                           Margin="0,15,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Grid>

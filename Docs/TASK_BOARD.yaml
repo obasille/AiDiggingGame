@@ -10,6 +10,16 @@ tasks:
       - scripts/UI/DigButtonUIComponent.ts
       - UI/DigButtonUI.xaml
 
+  - name: Whack-a-Mole Digging Mini Game
+    status: done
+    summary: 3x3 grid mini game appears on dig, tap 5 targets to win, fires DiggingComplete event
+    files:
+      - scripts/UI/DiggingMiniGame/DiggingMiniGameEvents.ts
+      - scripts/UI/DiggingMiniGame/DiggingMiniGameController.ts
+      - scripts/UI/DiggingMiniGame/DiggingMiniGameViewModel.ts
+      - scripts/UI/DiggingMiniGame/DiggingMiniGameUIComponent.ts
+      - UI/DiggingMiniGameUI.xaml
+
   - name: Digging Spot Base Template
     status: done
     summary: Created DiggingSpot template with trigger collider that fires PlayerEnteredDiggingSpot event
