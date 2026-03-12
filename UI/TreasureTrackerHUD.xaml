@@ -1,0 +1,34 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="1920" Height="1080">
+    
+    <!-- Treasure Counter HUD - Top Left Corner -->
+    <Border x:Name="TreasureCounterPanel"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="40,40,0,0"
+            Background="#99000000"
+            CornerRadius="12"
+            Padding="16,10">
+        <StackPanel Orientation="Horizontal">
+            <!-- Gem Icon (Diamond shape using polygon) -->
+            <Grid Width="32" Height="32" Margin="0,0,10,0">
+                <Polygon Points="16,0 32,12 24,32 8,32 0,12"
+                         Fill="#FF00BFFF"
+                         Stroke="#FFFFFFFF"
+                         StrokeThickness="1"/>
+                <Polygon Points="16,4 28,12 22,28 10,28 4,12"
+                         Fill="#FF87CEEB"
+                         Opacity="0.5"/>
+            </Grid>
+            
+            <!-- Treasure Count Text -->
+            <TextBlock x:Name="TreasureCountText"
+                       Text="{Binding Path=treasureText}"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</Grid>

@@ -1,12 +1,15 @@
-# Whack-a-Mole Mini Game Task List
+# Treasure Counter Task List
 
 ## Tasks
 
-1. **scripting** - Create whack-a-mole style digging mini game UI with 3x3 grid, random button activation, tap tracking, and DiggingComplete event.
+1. **scripting** - Create treasure tracking system that listens for DiggingComplete and increments count
    - Status: ✅ Complete
 
-2. **scripting_verification** - Verify the mini game implementation works correctly.
+2. **scripting** - Create HUD UI showing treasure count
    - Status: ✅ Complete
 
-3. **Feedback Point** - Test the mini game flow.
+3. **scripting_verification** - Verify treasure tracking and HUD are properly connected
+   - Status: ✅ Complete (noted duplicate entity to clean up)
+
+4. **Feedback Point** - Test the treasure counter
    - Status: ✅ Complete

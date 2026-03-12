@@ -406,6 +406,87 @@
                 }
             ],
             "attributes": []
+        },
+        {
+            "id": "58502f27-2dcd-4d7f-9aa7-63ab76b13345",
+            "name": "TreasureTrackerHUD",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::CustomUiPlatformComponent",
+                        "version": 14,
+                        "data": {
+                            "customUiType": "ScreenSpace",
+                            "xaml": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "10752765338938546364",
+                                "targetId": "2149638574"
+                            }
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "DigButtonUIComponent",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "3415771228355733352",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "TreasureHUDComponent",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "8131627194408230335",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
+        },
+        {
+            "id": "14244bb9-ade3-4e2a-96ac-f6f2b4a6843d",
+            "name": "TreasureTrackerHUD2",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "TreasureHUDComponent",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "8131627194408230335",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
         }
     ],
     "relationships": [
@@ -452,6 +533,16 @@
         {
             "relationshipType": "RelationChildOf",
             "source": "3c143b20-5eec-496b-8c1c-67c70a07dffb",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "58502f27-2dcd-4d7f-9aa7-63ab76b13345",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "14244bb9-ade3-4e2a-96ac-f6f2b4a6843d",
             "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
         }
     ]

@@ -20,6 +20,16 @@ tasks:
       - scripts/UI/DiggingMiniGame/DiggingMiniGameUIComponent.ts
       - UI/DiggingMiniGameUI.xaml
 
+  - name: Treasure Counter
+    status: done
+    summary: Tracks treasures on DiggingComplete, displays count in top-left HUD
+    files:
+      - scripts/UI/TreasureTracker/TreasureTrackerEvents.ts
+      - scripts/UI/TreasureTracker/TreasureTrackerComponent.ts
+      - scripts/UI/TreasureTracker/TreasureTrackerViewModel.ts
+      - scripts/UI/TreasureTracker/TreasureHUDComponent.ts
+      - UI/TreasureTrackerHUD.xaml
+
   - name: Digging Spot Base Template
     status: done
     summary: Created DiggingSpot template with trigger collider that fires PlayerEnteredDiggingSpot event
