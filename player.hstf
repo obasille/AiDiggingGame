@@ -75,6 +75,11 @@
                                 "class": "horizon::platform_api::TransformPlatformComponent",
                                 "version": 2,
                                 "data": {
+                                    "localPosition": {
+                                        "x": 0.0,
+                                        "y": 10.0,
+                                        "z": 8.0
+                                    },
                                     "localRotation": {
                                         "x": 0.8726646304130554,
                                         "y": 0.0,
