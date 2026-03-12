@@ -1,4 +1,46 @@
-tasks: []
+tasks:
+  - name: Surface Digging Game Transformation
+    status: in_progress
+    reference: "Shovel Up! (simplified)"
+    subtasks:
+      - name: "Milestone 1: Core Digging"
+        status: in_progress
+        subtasks:
+          - name: Player movement and camera
+            status: not_started
+          - name: Digging mechanic (tap/click to dig holes)
+            status: not_started
+          - name: Visual feedback when digging
+            status: not_started
+      - name: "Milestone 2: Treasures & Collection"
+        status: not_started
+        subtasks:
+          - name: Spawn treasures underground
+            status: not_started
+          - name: Auto-collect when dug up
+            status: not_started
+          - name: Bag/inventory with limited capacity
+            status: not_started
+          - name: HUD showing bag contents
+            status: not_started
+      - name: "Milestone 3: Sell & Upgrade Loop"
+        status: not_started
+        subtasks:
+          - name: Surface shop/vendor area
+            status: not_started
+          - name: Sell treasures for currency
+            status: not_started
+          - name: Upgrade shop (shovel speed, bag size)
+            status: not_started
+      - name: "Milestone 4: Polish & Juice"
+        status: not_started
+        subtasks:
+          - name: Audio (dig sounds, collect sounds, sell sounds)
+            status: not_started
+          - name: VFX (dirt particles, sparkles on treasure)
+            status: not_started
+          - name: Main menu updates
+            status: not_started
 
 chopping_block:
   disabled_systems: []

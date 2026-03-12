@@ -173,7 +173,13 @@
                     "data": {
                         "class": "horizon::platform_api::TransformPlatformComponent",
                         "version": 2,
-                        "data": {}
+                        "data": {
+                            "localScale": {
+                                "x": 5.0,
+                                "y": 1.0,
+                                "z": 5.0
+                            }
+                        }
                     },
                     "dataType": "horizon::DataDefinitionAsset"
                 }
