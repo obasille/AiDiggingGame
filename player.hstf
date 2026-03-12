@@ -65,50 +65,6 @@
                         }
                     ],
                     "attributes": []
-                },
-                {
-                    "sourceId": "989a5d78-6092-46ea-b633-751d7e31222e",
-                    "components": [
-                        {
-                            "dataType": "horizon::DataDefinitionAsset",
-                            "data": {
-                                "class": "horizon::platform_api::TransformPlatformComponent",
-                                "version": 2,
-                                "data": {
-                                    "localPosition": {
-                                        "x": 0.0,
-                                        "y": 10.0,
-                                        "z": 8.0
-                                    },
-                                    "localRotation": {
-                                        "x": 0.8726646304130554,
-                                        "y": 0.0,
-                                        "z": 0.0
-                                    }
-                                }
-                            }
-                        },
-                        {
-                            "dataType": "horizon::DataDefinitionAsset",
-                            "data": {
-                                "class": "horizon::platform_api::CameraPlatformComponent",
-                                "version": 2,
-                                "data": {
-                                    "fieldOfView": 50.0,
-                                    "followPositionOffset": {
-                                        "x": 0.0,
-                                        "y": 8.0,
-                                        "z": 6.0
-                                    },
-                                    "followTranslationDampening": {
-                                        "x": 0.30000001192092898,
-                                        "y": 0.30000001192092898
-                                    }
-                                }
-                            }
-                        }
-                    ],
-                    "attributes": []
                 }
             ],
             "attributes": []
