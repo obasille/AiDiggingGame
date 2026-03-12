@@ -1,0 +1,17 @@
+{
+    "version": 5,
+    "entities": [
+        {
+            "id": "399c064f-ef49-4350-927a-05e2612192e8",
+            "name": "Player",
+            "type": {
+                "packageOrRemoteId": "24149709574657735",
+                "ingestionId": "8502139112299295806",
+                "targetId": "2719744159"
+            },
+            "deltas": [],
+            "attributes": []
+        }
+    ],
+    "relationships": []
+}

@@ -1,0 +1,15 @@
+{
+    "id": "26534904859426870",
+    "author": "emporiumofwonders",
+    "name": "AiDiggingGame",
+    "dependencies": [
+        {
+            "name": "meta/worlds_sdk",
+            "version": "*"
+        },
+        {
+            "name": "meta/editor_starter_kit",
+            "version": "1.12.1"
+        }
+    ]
+}

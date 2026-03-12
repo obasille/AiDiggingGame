@@ -1,0 +1,11 @@
+tasks: []
+
+chopping_block:
+  disabled_systems: []
+  temp_scaffolding: []
+  failed_attempts: []
+
+notes:
+  - Reference game: Shovel Up! (simplified surface digging version)
+  - No layer/depth system - just surface holes
+  - Focus on satisfying dig-collect-sell loop
