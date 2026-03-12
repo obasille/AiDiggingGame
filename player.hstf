@@ -9,7 +9,26 @@
                 "ingestionId": "8502139112299295806",
                 "targetId": "2719744159"
             },
-            "deltas": [],
+            "deltas": [
+                {
+                    "sourceId": "ec859a24-a822-40de-a86c-817ae089c7b4",
+                    "components": [
+                        {
+                            "dataType": "horizon::DataDefinitionAsset",
+                            "data": {
+                                "class": "DigButtonController",
+                                "definitionAsset": {
+                                    "packageOrRemoteId": "26534904859426870",
+                                    "ingestionId": "8526734273386545045",
+                                    "targetId": "4237980480"
+                                },
+                                "data": {}
+                            }
+                        }
+                    ],
+                    "attributes": []
+                }
+            ],
             "attributes": []
         }
     ],

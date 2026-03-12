@@ -1,4 +1,21 @@
-tasks: []
+tasks:
+  - name: Dig Button UI
+    status: done
+    summary: HUD button shows on digging spot entry, hides on exit, sends StartDigging event on tap
+    files:
+      - scripts/GameplayObjects/DiggingSpot.ts
+      - scripts/UI/DigButtonEvents.ts
+      - scripts/UI/DigButtonController.ts
+      - scripts/UI/DigButtonViewModel.ts
+      - scripts/UI/DigButtonUIComponent.ts
+      - UI/DigButtonUI.xaml
+
+  - name: Digging Spot Base Template
+    status: done
+    summary: Created DiggingSpot template with trigger collider that fires PlayerEnteredDiggingSpot event
+    files:
+      - Templates/GameplayObjects/DiggingSpot.hstf
+      - scripts/GameplayObjects/DiggingSpot.ts
 
 chopping_block:
   disabled_systems: []

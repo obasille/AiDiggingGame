@@ -354,6 +354,97 @@
                 }
             ],
             "attributes": []
+        },
+        {
+            "id": "1b8524c8-30d5-4cfa-ae6e-450b011bcf6e",
+            "name": "SurfaceObjects",
+            "components": [],
+            "attributes": []
+        },
+        {
+            "id": "45919f1b-b8a7-4fcf-9386-8ed82a4a3317",
+            "name": "DiggingSpot",
+            "type": {
+                "packageOrRemoteId": "26534904859426870",
+                "ingestionId": "10140385033142614595",
+                "targetId": "2719744159"
+            },
+            "deltas": [
+                {
+                    "sourceId": "018447d1-5823-43db-92b3-4e24cd5a198f",
+                    "components": [
+                        {
+                            "dataType": "horizon::DataDefinitionAsset",
+                            "data": {
+                                "class": "horizon::platform_api::TransformPlatformComponent",
+                                "version": 2,
+                                "data": {
+                                    "localPosition": {
+                                        "x": 2.0,
+                                        "y": 0.0,
+                                        "z": 0.0
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "attributes": [
+                        {
+                            "dataType": "horizon::NetworkableTemplateEntityAttribute",
+                            "data": {
+                                "class": "horizon::NetworkableTemplateEntityAttribute",
+                                "data": {
+                                    "isNetworkable": true
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "attributes": []
+        },
+        {
+            "id": "2e845f03-6b41-4795-bc55-0c61d398d865",
+            "name": "DigButtonUI",
+            "components": [
+                {
+                    "data": {
+                        "class": "horizon::platform_api::TransformPlatformComponent",
+                        "version": 2,
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "horizon::platform_api::CustomUiPlatformComponent",
+                        "version": 14,
+                        "data": {
+                            "customUiType": "ScreenSpace",
+                            "xaml": {
+                                "packageOrRemoteId": "26534904859426870",
+                                "ingestionId": "15826398863460498807",
+                                "targetId": "2149638574"
+                            },
+                            "isInteractable": true
+                        }
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                },
+                {
+                    "data": {
+                        "class": "DigButtonUIComponent",
+                        "definitionAsset": {
+                            "packageOrRemoteId": "26534904859426870",
+                            "ingestionId": "3415771228355733352",
+                            "targetId": "4237980480"
+                        },
+                        "data": {}
+                    },
+                    "dataType": "horizon::DataDefinitionAsset"
+                }
+            ],
+            "attributes": []
         }
     ],
     "relationships": [
@@ -386,6 +477,21 @@
             "relationshipType": "RelationChildOf",
             "source": "98094a2d-31ff-4d49-87a6-f58adb91a2ea",
             "destination": "10923708-8812-42b1-8c27-97e488d71e7c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "1b8524c8-30d5-4cfa-ae6e-450b011bcf6e",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "45919f1b-b8a7-4fcf-9386-8ed82a4a3317",
+            "destination": "1b8524c8-30d5-4cfa-ae6e-450b011bcf6e"
+        },
+        {
+            "relationshipType": "RelationChildOf",
+            "source": "2e845f03-6b41-4795-bc55-0c61d398d865",
+            "destination": "5a622884-6411-4e85-9aea-d143d15b0e8c"
         }
     ]
 }

@@ -1,0 +1,49 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="1920" Height="1080">
+    
+    <Grid.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </Grid.Resources>
+    
+    <Button x:Name="DigButton"
+            Command="{Binding Path=events.digButtonPressed}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,0,100,150"
+            Width="180"
+            Height="180"
+            Visibility="{Binding Path=isVisible, Converter={StaticResource BoolToVisibility}}">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Grid>
+                    <Ellipse x:Name="ButtonBg"
+                             Fill="#FFFF8C00"
+                             Stroke="#FFFFD700"
+                             StrokeThickness="5"/>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Rectangle Fill="#FF5D3A1A"
+                                   Width="10"
+                                   Height="40"
+                                   HorizontalAlignment="Center"/>
+                        <Ellipse Fill="#FF8B4513"
+                                 Width="50"
+                                 Height="35"
+                                 Margin="0,-5,0,0"/>
+                        <TextBlock Text="DIG"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="ButtonBg" Property="Fill" Value="#FFCC7000"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</Grid>

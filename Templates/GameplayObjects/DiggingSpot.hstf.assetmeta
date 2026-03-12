@@ -1,0 +1,8 @@
+{
+    "class": "horizon::AssetMetadata",
+    "version": 1,
+    "data": {
+        "id": "10140385033142614595",
+        "pipelineVersion": 1
+    }
+}
